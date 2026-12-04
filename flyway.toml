@@ -1,0 +1,6 @@
+[flyway]
+locations = ["filesystem:sql"]
+
+[environments.default]
+url = "jdbc:postgresql://localhost:5432/airbnb_dev"
+user = "airbnb_migrator"

@@ -26,4 +26,4 @@ select
 	p.is_primary
 from phone p
 join app_user u on p.app_user_id  = u.app_user_id
-order by u.email
+order by u.email;

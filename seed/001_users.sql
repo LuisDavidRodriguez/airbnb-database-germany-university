@@ -27,4 +27,4 @@ VALUES
     ('Daniel', 'Lopez', '1997-08-10', 'test.user19@example.com', 'placeholder-hash'),
     ('Mia', 'Anderson', '2001-05-25', 'test.user20@example.com', 'placeholder-hash')
 
-RETURNING app_user_id, name, last_name, email;; -- Returns the immediately generated ID, and email, to validate insertion.
+RETURNING app_user_id, name, last_name, email; -- Returns the immediately generated ID, and email, to validate insertion.

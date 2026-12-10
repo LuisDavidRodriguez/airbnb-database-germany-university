@@ -57,6 +57,7 @@ VALUES
 RETURNING address_id, street, number_ext, city, country;
 
 -- Confirm insertion of addersses per country.
-select country, count(*) as total_addresses
-from address group by country
-order by country
+SELECT country, COUNT(*) AS total_addresses
+FROM address
+GROUP BY country
+ORDER BY country;

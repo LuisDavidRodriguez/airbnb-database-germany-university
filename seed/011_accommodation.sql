@@ -1,7 +1,7 @@
 -- This data represents a challenge
 -- Identify users which have a host_application record, which is Authorized by a record in host_application_trial
 -- Not all users were authorized.
--- We also need to populate some recursive acommodations
+-- We also need to populate some recursive acommodations, I'm going to add those accommodations later
 
 WITH users_with_host_authorized AS (
   SELECT
@@ -82,4 +82,7 @@ SELECT
     a.accommodation_status
 FROM users_with_host_authorized u
 JOIN synthetic_accommodations a ON u.n = a.host_n
-ORDER BY u.app_user_id
+ORDER BY u.app_user_id;
+
+-- VALIDATE ACCOMMODATION INSERTION
+SELECT * FROM accommodation ORDER BY app_user_id;

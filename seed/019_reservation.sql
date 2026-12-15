@@ -1,13 +1,15 @@
 -- For this seeding,
 -- we need 2 FK an accommodation_id and a guest_id
--- I think I'll get the accommodation availables not drafts or inactives, then using n we will join them using synthetic data, this data should be in the future
+-- I think I'll get the accommodation availables not drafts, then using n we will join them using synthetic data
 -- I'd like also to add some reservations to the properties which are inactive
 -- For drfts I'm not going to add reservations.
 -- How to assign them to the users?
 -- we would need to get the app_users limit them to 20 and again use ROW_NUMBER()
 -- I know I Know I have relied to much in ROW_NUMBER but is the only way I see as to not rely upon Ids
 -- It is particulary challenging, we have to populate the TOTAL and detailed_price_item JSON,
--- For each accommodation we have to query the rates 
+-- For each accommodation we have to query the rates I tried to do this in this seed file, but I'm reallizing I might be better off
+-- Letting this file seed the reservation, and have an indepenedent file to extract those reservations and calculate the totals and rates!
+-- This because would be better to have an reservation_ID ready.
 WITH users_data AS (
   SELECT
     app_user_id,
@@ -51,7 +53,6 @@ synthetic_reservations (
         (15,19, '2026-12-20', '2026-12-24', 'Pending'),
         (16,20, '2026-12-23', '2026-12-27', 'Confirmed'),
 
-
         -- Second reservation for selected accommodations
         (1, 13, '2026-12-28', '2026-12-30', 'Confirmed'),
         (2, 14, '2026-12-29', '2027-01-02', 'Pending'),
@@ -64,8 +65,40 @@ synthetic_reservations (
         
         -- Special Rates Dates   
         (1, 19, '2027-10-01', '2027-10-05', 'Confirmed'),	-- This two dates should intersect with special rates for their accommodation id
-        (2, 20, '2027-10-02', '2027-10-03', 'Pending')	
+        (2, 20, '2027-10-02', '2027-10-03', 'Pending'),
         
+        -- Historical completed reservations
+        -- Used to populate reviews, payments and payouts
+        (1,   3, '2026-09-10', '2026-09-14', 'Completed'),
+        (2,   4, '2026-09-15', '2026-09-18', 'Completed'),
+        (3,   6, '2026-09-18', '2026-09-22', 'Completed'),
+        (4,   8, '2026-09-24', '2026-09-28', 'Completed'),
+        (5,   9, '2026-10-02', '2026-10-07', 'Completed'),
+        (6,  10, '2026-10-09', '2026-10-12', 'Completed'),
+        (7,  12, '2026-10-14', '2026-10-18', 'Completed'),
+        (8,  13, '2026-10-21', '2026-10-25', 'Completed'),
+        (9,  14, '2026-10-23', '2026-10-26', 'Completed'),
+        (10, 15, '2026-11-01', '2026-11-05', 'Completed'),
+        (11, 16, '2026-11-06', '2026-11-09', 'Completed'),
+        (12, 17, '2026-11-12', '2026-11-16', 'Completed'),
+        (13, 18, '2026-11-19', '2026-11-23', 'Completed'),
+        (14, 19, '2026-11-25', '2026-11-29', 'Completed'),
+        (15, 20, '2026-12-01', '2026-12-05', 'Completed'),
+        (16,  2, '2026-12-04', '2026-12-08', 'Completed'),
+        
+        -- Additional historical reservations
+        (1,  12, '2026-11-05', '2026-11-09', 'Completed'),
+        (2,  13, '2026-11-13', '2026-11-17', 'Completed'),
+        (3,  14, '2026-11-20', '2026-11-24', 'Completed'),
+        (4,  15, '2026-12-09', '2026-12-13', 'Completed'),
+        
+        -- Cancelled reservations
+        -- Used to test payments, cancellations and refunds
+        (1,  16, '2026-11-20', '2026-11-24', 'Cancelled'),
+        (4,  12, '2026-12-01', '2026-12-04', 'Cancelled'),
+        (7,  15, '2026-12-15', '2026-12-19', 'Cancelled'),
+        (10,  8, '2026-12-20', '2026-12-23', 'Cancelled'), -- This reservation will overlapp with a confirmed reservation, however the system should allow it because it is Cancelled. 
+        (15,  3, '2026-12-26', '2026-12-30', 'Cancelled')  
 ),
 -- This CTE will help us to stop using from now on the "n" column, and now expose only the accommodation_id and app_user_id
 -- FROM NOW ON WE DO NOT NEED ANYMORE THE n COLUMNS, we have joined the syntetic data with users and accomodation not using their IDs.
@@ -83,61 +116,23 @@ joined_users_accommodations_with_synthetic_reservations AS (
 	JOIN users_data u ON u.n = res.user_n
 	JOIN available_accommodations aa ON aa.n = res.accommodation_n
 	ORDER BY res.accommodation_n 
-),
-queried_accommodation_rate AS (
-	SELECT
-		aa.accommodation_id,
-		r.price,
-		r.rate_type,
-		r.valid_from,
-		r.valid_to,
-		r.rate_id
-	FROM rate r
-	JOIN available_accommodations aa ON aa.accommodation_id = r.accommodation_id 
-),
--- How many nights per reservation, we want also to get the day of the week to discern between weekend reservation = {1, 2... 7}.
--- Then for each reservation, we use the check_in and check_out to generate a series, that means for each interval we get a number of records
--- matching the nights between the check_in and check_out. This will help us to know which rate should appy for each night
-get_nights_per_reservation AS (
-	SELECT
-		accommodation_id,
-		app_user_id,
-		night::date AS stay_date,
-		EXTRACT(ISODOW FROM night) AS day_of_week
-	FROM joined_users_accommodations_with_synthetic_reservations res
-	CROSS JOIN LATERAL generate_series(					-- Use the check_in and check_out to create a series with 1 day as interval
-		res.check_in::timestamp,
-		res.check_out::timestamp - INTERVAL '1 day',
-		INTERVAL '1 day'
-	) AS nights(night)
-),
--- We have to get from the reservation which is special
--- Which is weekend, and lastly standard
--- With the Case statements we can asign and honor the hierarchy of Standar > Weekend > Standar
--- If a date is Special but also weekend then Special is used
-get_rate_type_per_night_reservation AS (
-	SELECT
-		nights.accommodation_id,
-		nights.app_user_id,
-		qar.rate_id,
-		nights.stay_date,
-		nights.day_of_week,
-		CASE
-			WHEN qar.rate_type = 'Special'		
-				AND nights.stay_date::DATE >= qar.valid_from
-				AND nights.stay_date::DATE < qar.valid_to			--Half open interval [valid_from, valid_to)
-				THEN 'Special'
-			ELSE CASE
-					WHEN qar.rate_type = 'Weekend'					--If the accommodation has a rate of Weekend
-						AND nights.day_of_week IN (6, 7)		-- And the night is weekend 6-7 then apply Weekend Rate
-						THEN 'Weekend'
-						ELSE 'Standard'
-				END
-		END AS rate_type
-	FROM get_nights_per_reservation nights
-	JOIN queried_accommodation_rate qar ON nights.accommodation_id = qar.accommodation_id
 )
 
-
-
-SELECT * FROM get_rate_type_per_night_reservation;
+INSERT INTO reservation(
+	guest_id,
+	accommodation_id,
+	check_in,
+	check_out,
+	total,
+	detailed_price_items,
+	reservation_status
+)
+SELECT 
+	app_user_id,
+	accommodation_id,
+	check_in::DATE,
+	check_out::DATE,
+	0.00 AS total,
+	'{}'::JSONB AS detailed_price_items,
+	reservation_status
+FROM joined_users_accommodations_with_synthetic_reservations;

@@ -45,10 +45,27 @@ BEGIN
 			
 		EXCEPTION
 			WHEN foreign_key_violation THEN 
-				RAISE NOTICE 'TEST 02 PASSED: % (%)', SQLERRM, SQLSTATE;
+				RAISE NOTICE 'TEST 04 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 	
 	-- TEST 03
+	-- Scenario: Attempt to register an accommodation_address with belonging to one accommodation with address alreadyaccommodation a.
+	-- Accommodation can only have 1 address
+	-- Expected result: Insertion fails
+	BEGIN
+	
+		INSERT INTO accommodation_address (address_id, accommodation_id, latitude, longitude)
+		VALUES 
+			(21, 5, '19.5158', '-100.325');
+		
+		RAISE EXCEPTION 'TEST 03 FAILED: record inserted';
+			
+		EXCEPTION
+			WHEN unique_violation THEN 
+				RAISE NOTICE 'TEST 03 PASSED: % (%)', SQLERRM, SQLSTATE;
+	END;
+	
+	-- TEST 04
 	-- Scenario: Attempt to register an out-of-bounds latitude
 	-- Expected result: Insertion fails
 	BEGIN
@@ -57,14 +74,14 @@ BEGIN
 		VALUES 
 			(21, 5, '98.5158', '-100.325');
 		
-		RAISE EXCEPTION 'TEST 03 FAILED: record inserted';
+		RAISE EXCEPTION 'TEST 04 FAILED: record inserted';
 			
 		EXCEPTION
 			WHEN check_violation THEN 
-				RAISE NOTICE 'TEST 03 PASSED: % (%)', SQLERRM, SQLSTATE;
+				RAISE NOTICE 'TEST 04 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 	
-	-- TEST 04
+	-- TEST 05
 	-- Scenario: Attempt to register an out-of-bounds longitude
 	-- Expected result: Insertion fails
 	BEGIN
@@ -73,18 +90,18 @@ BEGIN
 		VALUES 
 			(21, 5, '19.5158', '-500.325');
 		
-		RAISE EXCEPTION 'TEST 04 FAILED: record inserted';
+		RAISE EXCEPTION 'TEST 05 FAILED: record inserted';
 			
 		EXCEPTION
 			WHEN check_violation THEN 
-				RAISE NOTICE 'TEST 04 PASSED: % (%)', SQLERRM, SQLSTATE;
+				RAISE NOTICE 'TEST 05 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 	
 
 END;
 $$;
 
--- TEST 05 
+-- TEST 06 
 -- We have to add 3 an accommodation and an address to test the correct insertion of accommodation address
 -- Scenario Successful insertion
 -- Expected result: New record inserted

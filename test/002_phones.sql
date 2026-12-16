@@ -16,7 +16,7 @@ BEGIN
 			
 		EXCEPTION
 			WHEN foreign_key_violation THEN 
-				RAISE NOTICE 'TEST 01 PASSED: Foreign Key violation rejected (23503)';
+				RAISE NOTICE 'TEST 01 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 
 	-- TEST 02
@@ -33,7 +33,7 @@ BEGIN
 			
 		EXCEPTION
 			WHEN unique_violation THEN 
-				RAISE NOTICE 'TEST 02 PASSED: Duplicate is primary rejected (23505)';
+				RAISE NOTICE 'TEST 02 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 	-- TEST 03
 	-- Scenario: Attempt to register an existing phone number
@@ -49,7 +49,7 @@ BEGIN
 			
 		EXCEPTION
 			WHEN unique_violation THEN 
-				RAISE NOTICE 'TEST 03 PASSED: Duplicate Phone number for the same user rejected (23505)';
+				RAISE NOTICE 'TEST 03 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 END;
 $$;

@@ -16,7 +16,7 @@ BEGIN
 			
 		EXCEPTION
 			WHEN unique_violation THEN 
-				RAISE NOTICE 'TEST 01 PASSED: duplicate key value violates unique constraint "address_pkey" (23505)';
+				RAISE NOTICE 'TEST 01 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 END;
 $$;

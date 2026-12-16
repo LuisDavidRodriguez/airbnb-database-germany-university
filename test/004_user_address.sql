@@ -17,9 +17,7 @@ BEGIN
 
 	-- TEST 01
 	-- Scenario: Attempt to register an user_address with referential intregrity violation in app_user_id
-	-- Expected result:
-	-- SQL Error [23503]: ERROR: insert or update on table "user_address" violates foreign key constraint "fk_app_user_id"
-	-- Detail: Key (app_user_id)=(50005) is not present in table "app_user".
+	-- Expected result: Insertion fails
 	BEGIN
 	
 		INSERT INTO user_address (address_id, app_user_id, alias, address_notes)
@@ -31,14 +29,12 @@ BEGIN
 			
 		EXCEPTION
 			WHEN foreign_key_violation THEN 
-				RAISE NOTICE 'TEST 01 PASSED: ERROR: insert or update on table "user_address" violates foreign key constraint "fk_app_user_id" (23503)';
+				RAISE NOTICE 'TEST 01 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 	
 	-- TEST 02
 	-- Scenario: Attempt to register an user_address with referential intregrity violation in address
-	-- Expected result:
-	-- SQL Error [23503]: ERROR: insert or update on table "user_address" violates foreign key constraint "fk_parent_address"
-  	-- Detail: Key (address_id)=(500) is not present in table "address".
+	-- Expected result: Insertion Fails
 	BEGIN
 	
 		INSERT INTO user_address (address_id, app_user_id, alias, address_notes)
@@ -50,7 +46,7 @@ BEGIN
 			
 		EXCEPTION
 			WHEN foreign_key_violation THEN 
-				RAISE NOTICE 'TEST 02 PASSED: ERROR: insert or update on table "user_address" violates foreign key constraint "fk_parent_address" (23503)';
+				RAISE NOTICE 'TEST 02 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 END;
 $$;

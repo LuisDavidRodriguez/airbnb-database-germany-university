@@ -15,7 +15,7 @@ BEGIN
 			
 		EXCEPTION
 			WHEN unique_violation THEN 
-				RAISE NOTICE 'TEST 01 PASSED: Duplicate email rejected (23505)';
+				RAISE NOTICE 'TEST 01 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 		-- TEST 02
 		-- Scenario: Attempt to insert a user with an invalid role
@@ -31,7 +31,7 @@ BEGIN
 			
 		EXCEPTION
 			WHEN check_violation THEN 
-				RAISE NOTICE 'TEST 02 PASSED: Invalid role rejected (23514)';
+				RAISE NOTICE 'TEST 02 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 END;
 $$;

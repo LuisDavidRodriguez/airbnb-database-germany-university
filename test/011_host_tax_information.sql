@@ -8,7 +8,6 @@ SELECT
 FROM host_tax_information ht
 JOIN app_user au ON ht.app_user_id = au.app_user_id;
 
--- TESTS: phone
 DO $$
 BEGIN
 

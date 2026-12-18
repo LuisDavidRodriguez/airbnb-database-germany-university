@@ -21,7 +21,7 @@ BEGIN
 			('TESTINFO', 1005);
 		
 		-- This line shouldn't be reached by the postgree engine.
-		RAISE EXCEPTION 'TEST 01 FAILED: invalid user_id was accepted';
+		RAISE EXCEPTION 'TEST 01 FAILED';
 			
 		EXCEPTION
 			WHEN foreign_key_violation THEN 
@@ -38,7 +38,7 @@ BEGIN
 			('TESTINFO', 1);
 		
 		-- This line shouldn't be reached by the postgree engine.
-		RAISE EXCEPTION 'TEST 02 FAILED: another is_primary account was accepted';
+		RAISE EXCEPTION 'TEST 02 FAILED';
 			
 		EXCEPTION
 			WHEN unique_violation THEN 

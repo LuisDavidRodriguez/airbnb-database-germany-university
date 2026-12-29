@@ -6,6 +6,9 @@
 -- Only the Host is allowed to review the Guest.
 -- We also enforced the invariant where only Completed reservations can have reviews.
 
+BEGIN TRANSACTION;
+
+
 CREATE FUNCTION validate_review_author()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -49,3 +52,6 @@ CREATE TRIGGER trq_validate_review_author
 BEFORE INSERT OR UPDATE ON review
 FOR EACH ROW
 EXECUTE FUNCTION validate_review_author();
+
+
+COMMIT;

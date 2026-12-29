@@ -1,14 +1,14 @@
 -- Validate one-to-many relationship
-SELECT
-    hb.app_user_id,
-    hb.bank_account_holder,
-    hb.bank_account_token,
-    hb.alias,
-    hb.is_primary,
-    hb.is_valid,
-    au.email
-FROM host_bank_account hb
-JOIN app_user au ON hb.app_user_id = au.app_user_id;
+-- SELECT
+--     hb.app_user_id,
+--     hb.bank_account_holder,
+--     hb.bank_account_token,
+--     hb.alias,
+--     hb.is_primary,
+--     hb.is_valid,
+--     au.email
+-- FROM host_bank_account hb
+-- JOIN app_user au ON hb.app_user_id = au.app_user_id;
 
 -- TESTS: host_bank_account
 DO $$

@@ -29,4 +29,4 @@
 \ir ../test/025_validate_review_author.sql
 \ir ../test/030_social_account.sql
 \ir ../test/031_social_connection.sql
-\ir ../test/032_demostrate_three_ternary_relationships.sql
+-- \ir ../test/032_demostrate_three_ternary_relationships.sql -- Remove this visual test, it only clutters the Terminal

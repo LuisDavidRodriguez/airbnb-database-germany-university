@@ -1,17 +1,17 @@
 -- Validate insertion and Joined Table hierarchy
-SELECT
-	a.address_id,
-	a.street,
-	a.country,
-	x.accommodation_id,
-	x.name,
-	x.size_square_meters,
-	aa.latitude,
-	aa.longitude,
-	aa.address_references
-FROM address a
-JOIN accommodation_address aa ON a.address_id = aa.address_id
-JOIN accommodation x ON x.accommodation_id = aa.accommodation_id;
+-- SELECT
+-- 	a.address_id,
+-- 	a.street,
+-- 	a.country,
+-- 	x.accommodation_id,
+-- 	x.name,
+-- 	x.size_square_meters,
+-- 	aa.latitude,
+-- 	aa.longitude,
+-- 	aa.address_references
+-- FROM address a
+-- JOIN accommodation_address aa ON a.address_id = aa.address_id
+-- JOIN accommodation x ON x.accommodation_id = aa.accommodation_id;
 
 DO $$
 BEGIN

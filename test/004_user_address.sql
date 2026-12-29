@@ -1,15 +1,15 @@
-SELECT
-	u.name,
-	a.country,
-	a.number_ext,
-	a.street,
-	user_address.alias,
-	user_address.address_notes,
-	user_address.address_id,
-	user_address.app_user_id
-FROM user_address
-JOIN app_user u ON u.app_user_id = user_address.app_user_id
-JOIN address a ON a.address_id  = user_address.address_id;
+-- SELECT
+-- 	u.name,
+-- 	a.country,
+-- 	a.number_ext,
+-- 	a.street,
+-- 	user_address.alias,
+-- 	user_address.address_notes,
+-- 	user_address.address_id,
+-- 	user_address.app_user_id
+-- FROM user_address
+-- JOIN app_user u ON u.app_user_id = user_address.app_user_id
+-- JOIN address a ON a.address_id  = user_address.address_id;
 
 -- TESTS: user_address
 DO $$

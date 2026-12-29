@@ -1,9 +1,9 @@
 -- Validate one-to-many relationship
-SELECT
-	a."name",
-	p.*
-FROM accommodation_photo p
-JOIN accommodation a ON a.accommodation_id = p.accommodation_id;
+-- SELECT
+-- 	a."name",
+-- 	p.*
+-- FROM accommodation_photo p
+-- JOIN accommodation a ON a.accommodation_id = p.accommodation_id;
 
 DO $$
 BEGIN

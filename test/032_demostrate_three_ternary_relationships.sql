@@ -68,5 +68,3 @@ JOIN social_account b ON a.app_user_id = b.app_user_id
 JOIN social_connection c ON b.social_account_id = c.social_account_id
 JOIN social_account connected_account ON c.connected_account_id = connected_account.social_account_id
 JOIN app_user connected_user ON connected_account.app_user_id = connected_user.app_user_id;
-
-

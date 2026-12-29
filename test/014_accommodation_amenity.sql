@@ -1,11 +1,11 @@
 -- Validate one-to-many relationship
-SELECT
-	aa.*,
-	a."name",
-	am."name"
-FROM accommodation_amenity aa
-JOIN accommodation a ON aa.accommodation_id = a.accommodation_id
-JOIN amenity am ON aa.amenity_id = am.amenity_id;
+-- SELECT
+-- 	aa.*,
+-- 	a."name",
+-- 	am."name"
+-- FROM accommodation_amenity aa
+-- JOIN accommodation a ON aa.accommodation_id = a.accommodation_id
+-- JOIN amenity am ON aa.amenity_id = am.amenity_id;
 
 DO $$
 BEGIN

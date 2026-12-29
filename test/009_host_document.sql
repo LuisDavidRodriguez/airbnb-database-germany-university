@@ -1,18 +1,18 @@
 -- Validate one-to-many relationship
-SELECT
-	ha.app_user_id,
-	d.host_application_id,
-	d.document_type,
-	d.document_content,
-	d.expiration_date,
-	d.is_valid,
-	d.mime_type,
-	ha.application_date,
-	au."name",
-	au.email
-FROM host_document d
-JOIN host_application ha ON ha.host_application_id = d.host_application_id
-JOIN app_user au ON ha.app_user_id = au.app_user_id;
+-- SELECT
+-- 	ha.app_user_id,
+-- 	d.host_application_id,
+-- 	d.document_type,
+-- 	d.document_content,
+-- 	d.expiration_date,
+-- 	d.is_valid,
+-- 	d.mime_type,
+-- 	ha.application_date,
+-- 	au."name",
+-- 	au.email
+-- FROM host_document d
+-- JOIN host_application ha ON ha.host_application_id = d.host_application_id
+-- JOIN app_user au ON ha.app_user_id = au.app_user_id;
 
 DO $$
 BEGIN

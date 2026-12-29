@@ -1,16 +1,16 @@
 -- Validaterelationships with FK keys
-SELECT
-	refund.*,
-	r.guest_id,
-	r.check_in,
-	r.check_out,
-	r.accommodation_id,
-	r.reservation_status,
-	p.payment_status,
-	p.amount AS total_amount
-FROM refund
-JOIN payment p ON refund.payment_id  = p.payment_id
-JOIN reservation r ON p.reservation_id = r.reservation_id;
+-- SELECT
+-- 	refund.*,
+-- 	r.guest_id,
+-- 	r.check_in,
+-- 	r.check_out,
+-- 	r.accommodation_id,
+-- 	r.reservation_status,
+-- 	p.payment_status,
+-- 	p.amount AS total_amount
+-- FROM refund
+-- JOIN payment p ON refund.payment_id  = p.payment_id
+-- JOIN reservation r ON p.reservation_id = r.reservation_id;
 
 DO $$
 BEGIN

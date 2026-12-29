@@ -1,13 +1,12 @@
 -- Validaterelationships with FK keys
-SELECT
-
-	r.guest_id,
-	p.*,
-	au.name,
-	au.email
-FROM payment p
-JOIN reservation r ON r.reservation_id = p.reservation_id 
-JOIN app_user au ON au.app_user_id  = r.guest_id;
+-- SELECT
+-- 	r.guest_id,
+-- 	p.*,
+-- 	au.name,
+-- 	au.email
+-- FROM payment p
+-- JOIN reservation r ON r.reservation_id = p.reservation_id 
+-- JOIN app_user au ON au.app_user_id  = r.guest_id;
 
 DO $$
 BEGIN

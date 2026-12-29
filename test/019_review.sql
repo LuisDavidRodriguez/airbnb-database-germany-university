@@ -1,11 +1,11 @@
 -- Validate one-to-many relationship
-SELECT
-	a.app_user_id AS host_id,
-	review.*,
-	reservation.*
-FROM review
-JOIN reservation ON review.reservation_id = reservation.reservation_id 
-JOIN accommodation a ON a.accommodation_id  = reservation.accommodation_id;
+-- SELECT
+-- 	a.app_user_id AS host_id,
+-- 	review.*,
+-- 	reservation.*
+-- FROM review
+-- JOIN reservation ON review.reservation_id = reservation.reservation_id 
+-- JOIN accommodation a ON a.accommodation_id  = reservation.accommodation_id;
 
 DO $$
 BEGIN

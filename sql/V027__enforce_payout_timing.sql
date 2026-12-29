@@ -6,8 +6,6 @@
 -- I needed help, but after digging I discover that I can use the PL/pgSQL block, the one I used for my testings
 -- and use it to create a function wich will be attached to a trigger, this trigger will run whenever a new record is inserted or updated.
 
-BEGIN TRANSACTION;
-
 CREATE FUNCTION validate_payout_timing()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -66,5 +64,3 @@ $$;
 CREATE TRIGGER trg_validate_payout_timing
 BEFORE INSERT OR UPDATE ON payout			-- run the function when inserting or updating records
 FOR EACH ROW EXECUTE FUNCTION validate_payout_timing();
-
-COMMIT;

@@ -22,8 +22,6 @@
 -- INSERT     |	NULL                     | Include all existing refunds
 -- UPDATE	    |OLD.refund_id             | Exclude only the previous version of the refund
 
-BEGIN TRANSACTION;
-
 CREATE FUNCTION validate_refunds_amount()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -83,5 +81,3 @@ CREATE TRIGGER trg_validate_refunds_amount
 BEFORE INSERT OR UPDATE ON refund
 FOR EACH ROW
 EXECUTE FUNCTION validate_refunds_amount();
-
-COMMIT;

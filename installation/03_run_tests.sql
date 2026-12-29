@@ -1,6 +1,6 @@
 -- If any of our tests fails, the exception won't be caught and thi execution should stop.
 \set ON_ERROR_STOP on
-\connect airbnb_db
+\connect airbnb_dev
 
 \ir ../test/001_app_user.sql
 \ir ../test/002_phone.sql

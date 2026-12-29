@@ -35,3 +35,4 @@
 \ir ../sql/V031__create_social_connection.sql
 \ir ../sql/V032__create_view_social_network_reviews.sql
 \ir ../sql/V033__create_host_income_calculator.sql
+\ir ../sql/V034__fix_validate_review_author.sql

@@ -5,18 +5,17 @@
 
 
 ## Connecting to the database
-After successful DataBase migration we can play with it :D.
-Through this demonstration I'll use DBeaver as my graphical tool for connecting and querying the dataBase
+After successfully installing the database, you can connect to it using DBeaver, a graphical database management tool.
 
-- Configure your connection to the database, provide the ports, user and password of your own configuration
+- Configure the connection using the host, port, database name, username, and password for your PostgreSQL installation.
 ![alt text](image-5.png)
 
-- Now that the database is visible, all schemas and data are loaded we can run some queries.
-Select the DataBase and -> SQLEditor -> New SQL Script
+- Once connected to the database and the schema and seed data have been loaded, you can execute queries.
+Select the database and open **SQL Editor → New SQL Script**.
 <br>
 ![alt text](image-3.png)
 
-## Now the fun Part! run some queries!!
+## Example queries
 ```SQL
 -- Let's get to know our users! Get full user address, user_address -> address -> app_user -> phone 
 SELECT
@@ -60,18 +59,19 @@ JOIN accommodation acc ON a.accommodation_id = acc.accommodation_id;
 
 <br>
 
+The host income calculator estimates potential income assuming full occupancy during the selected date range (start date inclusive, end date exclusive). It applies the corresponding nightly rates and deducts the 3% platform commission. Cleaning fees and other operating expenses are excluded.
+
 ```SQL
--- You can even forecast the income a host would get from an accommodation! with our host income calculator, you only need to provide the arguments
--- p_accommodation_id, p_start_date and p_end_date. The system then will join and produce a result with the details
+-- Provide the accommodation ID, start date, and end date to calculate expected host income.
 SELECT * FROM calculate_expected_host_income(p_accommodation_id => 6, p_start_date => '2027-09-26', p_end_date => '2027-10-03');
 
--- With this select you can explore the different rates and accommodation has, and adjust your arguments to get different results
+-- Explore the accommodation's different rates and adjust the date arguments to obtain different results.
 -- SELECT * FROM rate WHERE accommodation_id = 6
 ```
 ![alt text](image-9.png)
-```JSON
-// Example of the detailed_price_items produced by the calculator!
-detailed_price_item:
+Example of the `detailed_price_item` JSON array produced by the calculator:
+
+```json
   [
     {"date" : "2027-09-26", "rate_type" : "Weekend", "amount" : "230.00"},
     {"date" : "2027-09-27", "rate_type" : "Standard", "amount" : "190.00"},
@@ -80,7 +80,7 @@ detailed_price_item:
     {"date" : "2027-09-30", "rate_type" : "Standard", "amount" : "190.00"},
     {"date" : "2027-10-01", "rate_type" : "Special", "amount" : "280.00"},
     {"date" : "2027-10-02", "rate_type" : "Special", "amount" : "280.00"}
-  ] 
+  ]
 ```
 
 <br>
@@ -133,9 +133,10 @@ ORDER BY fullname;
 ![alt text](image-8.png)
 > Social Connection is based on Directed Graph Theory
 ![alt text](image-10.png)
+This view retrieves reviews written by the direct social connections of a specified application user, eliminating duplicate connections across social media providers.
+
 ```SQL
--- Demonstration! of social_account activity :D Just consume the view with the current app_user logged in
--- and should return the reviews made by those users connected through social_accounts with your user logged in
+-- Retrieve reviews written by direct social contacts of application user 8.
   SELECT *
   FROM vw_view_social_network_reviews
   WHERE initiating_connection_user_id = 8;
@@ -143,8 +144,8 @@ ORDER BY fullname;
 ![alt text](image-11.png)
 
 
-### You can do much more it is a fully functional Database
-I'll leave to you the ERM to explore the relationships between entities. Please explore the project, schemas, seeding files ald test files! it was a lot of work.
+### Further exploration
+Use the Entity Relationship Model (ERM) below to explore the relationships between entities. The repository also includes the schema, seed data, and test scripts for further exploration.
 ### ERM:
 ![alt text](image-1.png)
 

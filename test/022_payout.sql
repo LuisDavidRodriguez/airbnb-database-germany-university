@@ -1,17 +1,17 @@
 -- Validate Relationships
-	SELECT
-		payout.*,
-		a.app_user_id AS host_id,
-		ba.host_bank_account_id,
-		p.amount,
-		res.check_out,			-- to calculate from here the processed_at and requested_at
-		res.reservation_status
-	FROM payout
-	JOIN payment p ON payout.payment_id = p.payment_id
-	JOIN reservation res ON res.reservation_id = p.reservation_id
-	JOIN accommodation a ON a.accommodation_id = res.accommodation_id
-	JOIN host_bank_account ba ON ba.app_user_id = a.app_user_id
-	WHERE ba.is_primary = TRUE AND ba.is_valid = TRUE;
+	-- SELECT
+	-- 	payout.*,
+	-- 	a.app_user_id AS host_id,
+	-- 	ba.host_bank_account_id,
+	-- 	p.amount,
+	-- 	res.check_out,			-- to calculate from here the processed_at and requested_at
+	-- 	res.reservation_status
+	-- FROM payout
+	-- JOIN payment p ON payout.payment_id = p.payment_id
+	-- JOIN reservation res ON res.reservation_id = p.reservation_id
+	-- JOIN accommodation a ON a.accommodation_id = res.accommodation_id
+	-- JOIN host_bank_account ba ON ba.app_user_id = a.app_user_id
+	-- WHERE ba.is_primary = TRUE AND ba.is_valid = TRUE;
 
 DO $$
 BEGIN

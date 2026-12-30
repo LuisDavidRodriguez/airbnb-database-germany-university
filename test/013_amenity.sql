@@ -1,6 +1,6 @@
 -- Validate one-to-many relationship
-SELECT *
-FROM amenity;
+-- SELECT *
+-- FROM amenity;
 
 DO $$
 BEGIN

@@ -1,12 +1,12 @@
 -- Validate one-to-many relationship
-SELECT
-	ht.host_tax_information_id,
-	ht.tax_identification_number,
-	au.email,
-	au.name,
-	au.app_user_id
-FROM host_tax_information ht
-JOIN app_user au ON ht.app_user_id = au.app_user_id;
+-- SELECT
+-- 	ht.host_tax_information_id,
+-- 	ht.tax_identification_number,
+-- 	au.email,
+-- 	au.name,
+-- 	au.app_user_id
+-- FROM host_tax_information ht
+-- JOIN app_user au ON ht.app_user_id = au.app_user_id;
 
 DO $$
 BEGIN

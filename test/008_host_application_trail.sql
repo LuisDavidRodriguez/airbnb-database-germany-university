@@ -1,16 +1,16 @@
 -- Validate one-to-many relationship
-SELECT
-	ha.app_user_id,
-	t.host_application_id,
-	t.application_event,
-	t.authorization_event,
-	ha.application_date,
-	t.occurred_at,
-	au."name",
-	au.email
-FROM host_application_trail t
-JOIN host_application ha ON ha.host_application_id = t.host_application_id
-JOIN app_user au ON ha.app_user_id = au.app_user_id;
+-- SELECT
+-- 	ha.app_user_id,
+-- 	t.host_application_id,
+-- 	t.application_event,
+-- 	t.authorization_event,
+-- 	ha.application_date,
+-- 	t.occurred_at,
+-- 	au."name",
+-- 	au.email
+-- FROM host_application_trail t
+-- JOIN host_application ha ON ha.host_application_id = t.host_application_id
+-- JOIN app_user au ON ha.app_user_id = au.app_user_id;
 
 DO $$
 BEGIN

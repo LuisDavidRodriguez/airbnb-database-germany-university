@@ -1,10 +1,10 @@
 -- Validate one-to-many relationship
-SELECT	
-	au."name",
-	au.email,
-	ha.*
-FROM host_application ha
-JOIN app_user au ON ha.app_user_id = au.app_user_id;
+-- SELECT	
+-- 	au."name",
+-- 	au.email,
+-- 	ha.*
+-- FROM host_application ha
+-- JOIN app_user au ON ha.app_user_id = au.app_user_id;
 
 DO $$
 BEGIN

@@ -1,12 +1,12 @@
 -- Validate one-to-many relationship
-SELECT
-	a.name,
-	r.*,
-	au."name",
-	au.email
-FROM reservation r
-JOIN app_user au ON au.app_user_id  = r.guest_id 
-JOIN accommodation a ON a.accommodation_id  = r.accommodation_id;
+-- SELECT
+-- 	a.name,
+-- 	r.*,
+-- 	au."name",
+-- 	au.email
+-- FROM reservation r
+-- JOIN app_user au ON au.app_user_id  = r.guest_id 
+-- JOIN accommodation a ON a.accommodation_id  = r.accommodation_id;
 
 DO $$
 BEGIN

@@ -55,7 +55,7 @@ JOIN accommodation acc ON res.accommodation_id = acc.accommodation_id
 JOIN app_user host ON acc.app_user_id = host.app_user_id;
 
 
--- Get user connection to users, app_user -> socia_account -> social-connection -> social_account -> app_user 
+-- Get user connection to users, app_user -> social_account -> social-connection -> social_account -> app_user 
 SELECT 
 a.name || ' ' || a.last_name AS fullname,
 b.social_account_id,

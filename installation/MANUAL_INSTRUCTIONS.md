@@ -1,15 +1,19 @@
 
 # Manual Instructions to: create the DB, create the Schemas, Seeding and Run tests!
-## 1- Prerequisites:
+## Prerequisites:
 - PostgreSQL 17 (the project was developed using PostgreSQL 17.3).
 - PostgreSQL command-line client (psql).
 - Start a new PowerShell instance.
 - You will need to have your Postgres user Password in hand.
+- Run ```psql --version``` and verify it runs
 
-The `-f` arguments uses relative paths, therefore navigate first to the repository root (use the path where the repository was cloned to). Example:
-```
-cd "C:\Users\<your user name>\airbnb-database-germany-university"
-```
+  > If you encounter this error "The term 'psql' is not recognized as the name..."
+![alt text](image-5.png)
+ Then we need to provide the path of your Postgres instalation folder and run this command: ``` env:Path += ";C:\Program Files\PostgreSQL\17\bin" ```, verify the ```psql --version``` runs successfuly
+
+- The `-f` arguments uses relative paths, therefore navigate first to the repository root (use the path where the repository was cloned to). Example: ```cd "C:\Users\<your user name>\airbnb-database-germany-university" ```
+
+
  
 ## 1- Create the airbnb_db
 ```
@@ -19,22 +23,21 @@ psql -U postgres -d postgres -f installation/00_create_database.sql
 - Outside an explicit transaction.
 - With a PostgreSQL role having the CREATEDB privilege or superuser privileges.
 
-Verify that the command succeds before proceeding to the nextone.
-
+Verify that the command succeeds before proceeding to the nextone.
 ## 2- Create all schemas:
 ```
 psql -U postgres -d airbnb_db -f installation/01_create_schema.sql
 ```
-Verify that the command succeds before proceeding to the nextone.
+Verify that the command succeeds before proceeding to the nextone.
 
 #### Output Example
 ![alt text](image-1.png)
-  
+  s
 ## 3- Seed the database:
 ```
 psql -U postgres -d airbnb_db -f installation/02_seed_database.sql
 ```
-Verify that the command succeds before proceeding to the nextone.
+Verify that the command succeeds before proceeding to the nextone.
 
 #### Output Example
 ![alt text](image-2.png)

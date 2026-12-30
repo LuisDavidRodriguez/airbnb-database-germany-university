@@ -6,7 +6,7 @@
 
 ## Connecting to the database
 After successful DataBase migration we can play with it :D.
-Through this manual I'll use DBeaver as my graphical tool for connecting and querying the dataBase
+Through this demonstration I'll use DBeaver as my graphical tool for connecting and querying the dataBase
 
 - Configure your connection to the database, provide the ports, user and password of your own configuration
 ![alt text](image-5.png)
@@ -133,8 +133,18 @@ ORDER BY fullname;
 ![alt text](image-8.png)
 > Social Connection is based on Directed Graph Theory
 ![alt text](image-10.png)
+```SQL
+-- Demostration! of social_account activity :D Just consume the view with the current app_user logged in
+-- and should return the reviews made by those users connected through social_accounts with your user logged in
+  SELECT *
+  FROM vw_view_social_network_reviews
+  WHERE initiating_connection_user_id = 8;
+```
+![alt text](image-11.png)
 
 
-## ERM:
+### You can do much more it is a fully functional Database
+I'll leave to you the ERM to explore the relationships between entities. Please explore the project, schemas, seeding files ald test files! it was a lot of work.
+### ERM:
 ![alt text](image-1.png)
 

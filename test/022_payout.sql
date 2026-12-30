@@ -170,11 +170,12 @@ BEGIN TRANSACTION;
 
 ROLLBACK;
 
--- TEST 10
+-- TEST 10s
 -- Scenario: Successful insertion
 -- Expected result: A valid payout must be successfully inserted.
 BEGIN TRANSACTION;
 	-- Update a reservation_id=1 and add a checked_in_at
+	-- (after the addition of the Trigger, I have to update this test to include a checked_in_at)
 	UPDATE reservation
 	SET checked_in_at = CURRENT_TIMESTAMP - INTERVAL '25 hours' -- Subsracting 25 hours give us the scenario that the guest checked_in 25 hours ago 
 	WHERE reservation_id = 1;

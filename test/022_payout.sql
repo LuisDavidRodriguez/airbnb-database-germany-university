@@ -159,9 +159,6 @@ BEGIN
 END;
 $$;
 
-
-ROLLBACK;
-
 -- TEST 09
 -- Scenario: Validate the default timestamp for requested_at.
 -- Expected result: If requested_at is omitted, it must default to the current transaction timestamp.

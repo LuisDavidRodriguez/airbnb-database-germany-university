@@ -127,8 +127,6 @@ BEGIN
 END;
 $$;
 
-ROLLBACK;
-
 -- TEST 07
 -- correct insertion
 -- Validate the default timestamp for requested_at.

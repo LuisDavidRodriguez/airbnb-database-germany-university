@@ -24,7 +24,7 @@ BEGIN
 	
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at)
 		VALUES
-			(1005,	45, 5, 2.5,	'Pending', CURRENT_TIMESTAMP); -- payment_id 1005 doesn't exist
+			(1005,	10, 5, 2.5,	'Pending', CURRENT_TIMESTAMP); -- payment_id 1005 doesn't exist
 		
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 01 FAILED';
@@ -60,7 +60,7 @@ BEGIN
 	
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
-			(1,	45, -5, 2.5,	'Succeeded', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '1 day'); -- (-5) payout_amount should be rejected
+			(1,	10, -5, 2.5,	'Succeeded', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '1 day'); -- (-5) payout_amount should be rejected
 		
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 03 FAILED';
@@ -78,7 +78,7 @@ BEGIN
 	
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
-			(1,	45, 5, -2.5,	'Succeeded', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '1 day'); -- (-2.5) comission_amount should be rejected
+			(1,	10, 5, -2.5,	'Succeeded', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '1 day'); -- (-2.5) comission_amount should be rejected
 		
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 04 FAILED';
@@ -96,7 +96,7 @@ BEGIN
 	
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
-			(1,	45, 5, 2.5,	'NON_EXIST', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '1 day'); -- (-2.5) comission_amount should be rejected
+			(1,	10, 5, 2.5,	'NON_EXIST', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '1 day'); -- (-2.5) comission_amount should be rejected
 		
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 05 FAILED';
@@ -114,7 +114,7 @@ BEGIN
 	
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
-			(1,	45, 5, 2.5,	'Succeeded', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP - INTERVAL '1 day'); -- Noticed the sign change in (-) Interval 		
+			(1,	10, 5, 2.5,	'Succeeded', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP - INTERVAL '1 day'); -- Noticed the sign change in (-) Interval 		
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 06 FAILED';
 			
@@ -131,7 +131,7 @@ BEGIN
 	
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
-			(1,	45, 5, 2.5,	'Pending', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '1 day'); 		
+			(1,	10, 5, 2.5,	'Pending', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '1 day'); 		
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 07 FAILED';
 			
@@ -148,7 +148,7 @@ BEGIN
 	
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
-			(1,	45, 5, 2.5,	'Succeeded', CURRENT_TIMESTAMP, NULL); -- Null processed_at	
+			(1,	10, 5, 2.5,	'Succeeded', CURRENT_TIMESTAMP, NULL); -- Null processed_at	
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 08 FAILED';
 			
@@ -165,7 +165,7 @@ $$;
 BEGIN TRANSACTION;
 	INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, processed_at)
 		VALUES
-			(1,	45, 5, 2.5,	'Pending', NULL) -- Omitted requested_at, Null processed_at	
+			(1,	10, 5, 2.5,	'Pending', NULL) -- Omitted requested_at, Null processed_at	
 	RETURNING *;
 
 ROLLBACK;
@@ -182,7 +182,7 @@ BEGIN TRANSACTION;
 
 	INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
-			(1,	45, 5, 2.5,	'Succeeded', current_timestamp , current_timestamp + INTERVAL '1 day');
+			(1,	10, 5, 2.5,	'Succeeded', current_timestamp , current_timestamp + INTERVAL '1 day');
 
 	SELECT * FROM payout WHERE payment_id = 1;
 	

@@ -19,7 +19,7 @@ BEGIN
 		-- And reject the insertion because the elapsed time (10 hours) is not over 24
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
-			(1,	45, 50, 2.5,	'Succeeded', current_timestamp , current_timestamp);
+			(1,	10, 50, 2.5,	'Succeeded', current_timestamp , current_timestamp);
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 01 FAILED';
 			
@@ -44,7 +44,7 @@ BEGIN
 		-- And reject the insertion because the the checked_in_at is NULL
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
-			(1,	45, 50, 2.5,	'Succeeded', current_timestamp , current_timestamp);
+			(1,	10, 50, 2.5,	'Succeeded', current_timestamp , current_timestamp);
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 02 FAILED';
 			
@@ -71,7 +71,7 @@ BEGIN
 		-- Insert a pending payout should be allowed even if the elapsed time is less than 24 hours
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at)
 		VALUES
-			(1,	45, 50, 2.5,	'Pending', current_timestamp)
+			(1,	10, 50, 2.5,	'Pending', current_timestamp)
 		RETURNING payout_id INTO inserted_pending_payout_id;
 		
 		-- Attempt to UPDATE
@@ -109,7 +109,7 @@ BEGIN TRANSACTION;
 		-- And accept the insertion because the elapsed time (24 hours) is exactly 24 hours
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
-			(1,	45, 50, 2.5,	'Succeeded', current_timestamp , current_timestamp)
+			(1,	10, 50, 2.5,	'Succeeded', current_timestamp , current_timestamp)
 		RETURNING *;
 ROLLBACK;
 
@@ -129,7 +129,7 @@ BEGIN TRANSACTION;
 		-- And accept the insertion because the elapsed time (25 hours) is more than 24 hours
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
-			(1,	45, 50, 2.5,	'Succeeded', current_timestamp , current_timestamp)
+			(1,	10, 50, 2.5,	'Succeeded', current_timestamp , current_timestamp)
 		RETURNING *;
 ROLLBACK;
 
@@ -149,6 +149,6 @@ BEGIN TRANSACTION;
 		-- And accept the insertion because Pending status is allowed even if checked_in_at is NULL
 		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at)
 		VALUES
-			(1,	45, 50, 2.5, 'Pending', current_timestamp)
+			(1,	10, 50, 2.5, 'Pending', current_timestamp)
 		RETURNING *;
 ROLLBACK;

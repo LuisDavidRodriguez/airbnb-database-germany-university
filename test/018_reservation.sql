@@ -98,14 +98,14 @@ BEGIN
 	
 	-- TEST 06
 	-- Scenario: Validate the GiST exclusion constraint preventing overlapping active reservations for the same accommodation
-	-- Accommodation id 7 has already one reservation 2026-12-18 as check_in and 2026-12-22 as checkout
+	-- Accommodation id 2 has already one reservation 2026-12-18 as check_in and 2026-12-22 as checkout
 	-- Expected result: Overlapping Pending or Confirmed reservations for the same accommodation must be rejected.
 	-- conflicting key value violates exclusion constraint "ex_pending_and_confirmed_not_overlap" (23P01)
 	BEGIN
 	
 		INSERT INTO reservation(guest_id, accommodation_id,	check_in, check_out, total,	detailed_price_items, reservation_status)
 		VALUES 
-			(1, 7, '2026-12-15', '2026-12-19', 500,	'{}', 'Confirmed');
+			(1, 2, '2026-12-15', '2026-12-19', 500,	'{}', 'Confirmed');
 		
 		RAISE EXCEPTION 'TEST 06 FAILED';
 			
@@ -120,39 +120,39 @@ $$;
 -- TEST 07
 -- correct insertion
 -- Scenario Successful insertion Overlapping reservations for different accommodations must be accepted.
--- Taking the same accommodation from TEST 06 Accommodation id 7 has already one reservation 2026-12-18 as check_in and 2026-12-22 as checkout
--- With accommodation 08 this should pass
+-- Taking the same accommodation from TEST 06 Accommodation id 2 has already one reservation 2026-12-18 as check_in and 2026-12-22 as checkout
+-- With accommodation 03 this should pass
 -- Expected result: New record inserted
 BEGIN TRANSACTION;
 	INSERT INTO reservation(guest_id, accommodation_id,	check_in, check_out, total,	detailed_price_items, reservation_status)
 		VALUES 
-			(1, 8, '2026-12-15', '2026-12-19', 500,	'{}', 'Confirmed')
+			(1, 3, '2026-12-15', '2026-12-19', 500,	'{}', 'Confirmed')
 	RETURNING *;
 ROLLBACK;
 
 -- TEST 08
 -- correct insertion
 -- Scenario Cancelled and Completed reservations must not trigger the exclusion constraint.
--- Taking the same accommodation from TEST 06 Accommodation id 7 has already one reservation 2026-12-18 as check_in and 2026-12-22 as checkout
+-- Taking the same accommodation from TEST 06 Accommodation id 2 has already one reservation 2026-12-18 as check_in and 2026-12-22 as checkout
 -- With accommodation Status cancelled should be inserted
 -- Expected result: New record inserted
 BEGIN TRANSACTION;
 	INSERT INTO reservation(guest_id, accommodation_id,	check_in, check_out, total,	detailed_price_items, reservation_status)
 		VALUES 
-			(1, 7, '2026-12-15', '2026-12-19', 500,	'{}', 'Cancelled')
+			(1, 2, '2026-12-15', '2026-12-19', 500,	'{}', 'Cancelled')
 	RETURNING *;
 ROLLBACK;
 
 -- TEST 09
 -- correct insertion
 -- Scenario Adjacent reservation date ranges must be accepted.
--- Taking the same accommodation from TEST 06 Accommodation id 7 has already one reservation 2026-12-18 as check_in and 2026-12-22 as checkout
+-- Taking the same accommodation from TEST 06 Accommodation id 2 has already one reservation 2026-12-18 as check_in and 2026-12-22 as checkout
 -- With a check_in as 2026-12-22 which is adjacent to check_out should insert due to the open-closed interval validation
 -- Expected result: New record inserted
 BEGIN TRANSACTION;
 	INSERT INTO reservation(guest_id, accommodation_id,	check_in, check_out, total,	detailed_price_items, reservation_status)
 		VALUES 
-			(1, 7, '2026-12-22', '2026-12-24', 500,	'{}', 'Confirmed')
+			(1, 2, '2026-12-22', '2026-12-24', 500,	'{}', 'Confirmed')
 	RETURNING *;
 
 	SELECT * FROM reservation WHERE accommodation_id = 7;

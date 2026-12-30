@@ -1,7 +1,7 @@
 # Airbnb Database User Manual
 
 ## Installation and replication
-1. Clone the repo and Refer to: `installation\MANUAL_INSTRUCTIONS.md` to run the migrations and migrate the database into your system.
+1. Clone the repository and follow the [Installation Instructions](installation/MANUAL_INSTRUCTIONS.md) to create and populate the database.
 
 
 ## Connecting to the database

@@ -22,9 +22,9 @@ BEGIN
 	-- Expected result: insert or update on table "payout" violates foreign key constraint "fk_payment_id" (23503)
 	BEGIN
 	
-		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
+		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at)
 		VALUES
-			(1005,	45, 5, 2.5,	'Succeeded', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '1 day'); -- payment_id 1005 doesn't exist
+			(1005,	45, 5, 2.5,	'Pending', CURRENT_TIMESTAMP); -- payment_id 1005 doesn't exist
 		
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 01 FAILED';
@@ -40,9 +40,9 @@ BEGIN
 	-- Expected result: insert or update on table "payout" violates foreign key constraint "fk_host_bank_account_id" (23503)
 	BEGIN
 	
-		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
+		INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at)
 		VALUES
-			(1,	1005, 5, 2.5,	'Succeeded', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '1 day'); -- bank_account 1005 doesn't exist
+			(1,	1005, 5, 2.5,	'Pending', CURRENT_TIMESTAMP); -- bank_account 1005 doesn't exist
 		
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 02 FAILED';
@@ -168,17 +168,23 @@ BEGIN TRANSACTION;
 			(1,	45, 5, 2.5,	'Pending', NULL) -- Omitted requested_at, Null processed_at	
 	RETURNING *;
 
+ROLLBACK;
+
 -- TEST 10
 -- Scenario: Successful insertion
 -- Expected result: A valid payout must be successfully inserted.
 BEGIN TRANSACTION;
+	-- Update a reservation_id=1 and add a checked_in_at
+	UPDATE reservation
+	SET checked_in_at = CURRENT_TIMESTAMP - INTERVAL '25 hours' -- Subsracting 25 hours give us the scenario that the guest checked_in 25 hours ago 
+	WHERE reservation_id = 1;
+
 	INSERT INTO payout (payment_id,	host_bank_account_id, payout_amount, commission_amount,	payout_status, requested_at, processed_at)
 		VALUES
 			(1,	45, 5, 2.5,	'Succeeded', current_timestamp , current_timestamp + INTERVAL '1 day');
 
 	SELECT * FROM payout WHERE payment_id = 1;
 	
-
 ROLLBACK;
 
 -- DONE!!!!!! I finished with all entities!!!! yeah!!! omg that was difficult!

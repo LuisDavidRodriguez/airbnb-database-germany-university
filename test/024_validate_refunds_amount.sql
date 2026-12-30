@@ -10,13 +10,13 @@ BEGIN
 	BEGIN
 	
 		-- SELECT * FROM payment;
-		-- SELECT * FROM refund WHERE payment_id = 33;
-		-- The PaymentID = 33 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
+		-- SELECT * FROM refund WHERE payment_id = 29;
+		-- The PaymentID = 29 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
 		-- For this insertion the available refundable amount is 918.5 - 835 = 83,5
 		-- Hence 85EUR should be rejected.
 		INSERT INTO refund (payment_id,	amount,	processed_at,	status)
 		VALUES 
-			(33,	85, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Processed');
+			(29,	85, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Processed');
 
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 01 FAILED';
@@ -42,8 +42,8 @@ BEGIN
 		--			FROM refund r
 		--			WHERE r.payment_id = p.payment_id
 		--		);
-		-- SELECT * FROM refund WHERE payment_id = 20;
-		-- The PaymentID = 20 has a payment amount of 555.5 no previous refunds!
+		-- SELECT * FROM refund WHERE payment_id = 14;
+		-- The PaymentID = 14 has a payment amount of 555.5 no previous refunds!
 		-- For this insertion the available refundable amount is 555.5
 		-- Hence 560EUR should be rejected.
 		INSERT INTO refund (payment_id,	amount,	processed_at,	status)
@@ -67,11 +67,11 @@ BEGIN
 	BEGIN
 	
 		-- SELECT * FROM payment WHERE payment_status = 'Failed'	
-		-- The PaymentID = 2 has a payment amount of 632.5 and has a Failed status
+		-- The PaymentID = 43 has a payment amount of 632.5 and has a Failed status
 		-- This insertion should be caught by our early return not even calculating the refundable amount
 		INSERT INTO refund (payment_id,	amount,	processed_at,	status)
 		VALUES 
-			(2,	560, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Processed');
+			(43,	560, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Processed');
 
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 03 FAILED';
@@ -87,12 +87,12 @@ BEGIN
 	-- Expected result:
 	-- UPDATE Refund rejected
 	-- Refund amount is greater than the available refundable amount (23514)
-	-- paymentId: 33 ,payment_amount: 918.50, available_amount_to_be_refunded: 250.50
+	-- paymentId: 29 ,payment_amount: 918.50, available_amount_to_be_refunded: 250.50
 	BEGIN
 	
 		-- SELECT * FROM payment;
-		-- SELECT * FROM refund WHERE payment_id = 33;
-		-- The PaymentID = 33 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
+		-- SELECT * FROM refund WHERE payment_id = 29;
+		-- The PaymentID = 29 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
 		-- we will use the refund_id = 11 to be updated from 167 to 255
 		-- This UPDATE should test our TG_OP and OLD.refund_id logic
 		-- Therefore the original amount of 167 should be excluded from our aggregation
@@ -117,21 +117,21 @@ BEGIN
 	-- Scenario: Insert a Failed refund, then update its status to Processed.
 	-- Expected result:
 	-- If the refund amount is greater than the refundagle amount the UPDATE status should be rejected,
-	-- paymentId: 33 ,payment_amount: 918.50, available_amount_to_be_refunded: 83.50 
+	-- paymentId: 29 ,payment_amount: 918.50, available_amount_to_be_refunded: 83.50 
 	-- Refund amount is greater than the available refundable amount (23514)
 	DECLARE
 		inserted_failed_refund_id BIGINT;
 	BEGIN
 	
 		-- SELECT * FROM payment;
-		-- SELECT * FROM refund WHERE payment_id = 33;
-		-- The PaymentID = 33 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
+		-- SELECT * FROM refund WHERE payment_id = 29;
+		-- The PaymentID = 29 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
 		-- For this UPDATE the available refundable amount is 918.5 - 835 = 83,5
 		-- We will insert a Failed refund for 100, this insertion should be accepted,
 		-- afterwards we will update the status to 'Processed' here the UPDATE should be rejected
 		INSERT INTO refund (payment_id,	amount,	processed_at,	status)
 		VALUES 
-			(33,	100, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Failed')
+			(29,	100, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Failed')
 		RETURNING refund_id INTO inserted_failed_refund_id;
 			
 		UPDATE refund
@@ -157,12 +157,12 @@ $$;
 BEGIN TRANSACTION;
 
 	-- SELECT * FROM payment;
-	-- SELECT * FROM refund WHERE payment_id = 33;
-	-- The PaymentID = 33 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
+	-- SELECT * FROM refund WHERE payment_id = 29;
+	-- The PaymentID = 29 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
 	-- For this insertion the available refundable amount is 918.5 - 835 = 83,5
 	INSERT INTO refund (payment_id,	amount,	processed_at,	status)
 	VALUES 
-		(33, 83.5, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Processed')
+		(29, 83.5, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Processed')
 	RETURNING *;
 
 ROLLBACK;
@@ -174,14 +174,14 @@ ROLLBACK;
 BEGIN TRANSACTION;
 
 	-- SELECT * FROM payment;
-	-- SELECT * FROM refund WHERE payment_id = 33;
-	-- The PaymentID = 33 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
+	-- SELECT * FROM refund WHERE payment_id = 29;
+	-- The PaymentID = 29 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
 	-- For this UPDATE the available refundable amount is 918.5 - 835 = 83,5
 	-- We will insert a Failed refund for 500, this insertion should be accepted,
 	-- afterwards we will update the status to 'Processed' here the UPDATE should be rejected
 	INSERT INTO refund (payment_id,	amount,	processed_at,	status)
 	VALUES 
-		(33, 500, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Failed')
+		(29, 500, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Failed')
 	RETURNING *;
 
 ROLLBACK;
@@ -194,8 +194,8 @@ ROLLBACK;
 BEGIN TRANSACTION;
 
 	-- SELECT * FROM payment;
-	-- SELECT * FROM refund WHERE payment_id = 33;
-	-- The PaymentID = 33 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
+	-- SELECT * FROM refund WHERE payment_id = 29;
+	-- The PaymentID = 29 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
 	-- we will use the refund_id = 11 to be updated from 167 to 245
 	-- This UPDATE should test our TG_OP and OLD.refund_id logic
 	-- Therefore the original amount of 167 should be excluded from our aggregation
@@ -213,25 +213,25 @@ ROLLBACK;
 
 -- TEST 09
 -- CONCURRENCY TEST see the Slide to know how to run it.
--- We'll simulate two simultaneous refund requests of €50 against payment ID 33, which has €83.50 available.
+-- We'll simulate two simultaneous refund requests of €50 against payment ID 29, which has €83.50 available.
 -- Individually, both requests are valid. Together, they exceed the available balance.
 -- This will demonstrate whether the pessimistic locking strategy actually prevents a race condition!
 BEGIN TRANSACTION;
 
 	-- SELECT * FROM payment;
-	-- SELECT * FROM refund WHERE payment_id = 33;
-	-- The PaymentID = 33 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
+	-- SELECT * FROM refund WHERE payment_id = 29;
+	-- The PaymentID = 29 has an amount of 918.5 and 5 previously Processed refunds by 167 each = 835
 	-- For this insertion the available refundable amount is 918.5 - 835 = 83,5
 	-- We will insert one records for 50 EUR
 	-- IN ANOTHER INSTANSE OF DBEAVER WE HAVE TO RUN THIS SAME TEST
 		
 	INSERT INTO refund (payment_id,	amount,	processed_at,	status)
 	VALUES 
-		(33,	50, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Processed')
+		(29,	50, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Processed')
 	RETURNING *;
 -- COMMIT; 
 --ROLLBACK -- DO NOT RUN ROLLBACK OR COMMIT, CHECK SESSION TWO, SESSION TWO SHOULD WAIT TILL SESSION ONE COMMITS
 
 --After successfuly validation please delete the record
 -- DELETE FROM refund
--- WHERE payment_id = 33 AND amount = 50;
+-- WHERE payment_id = 29 AND amount = 50;

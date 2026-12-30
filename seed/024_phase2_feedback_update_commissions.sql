@@ -61,7 +61,7 @@
   JOIN updated_detailed_price_item_json u ON t.reservation_id = u.reservation_id 
   WHERE r.reservation_id  = t.reservation_id;
   --RETURNING *;
-  -- Commented to not flod the PowerShell console
+  -- Commented to not flood the PowerShell console
 
 -- STEP 2: Reconcile payments amounts
 UPDATE payment p
@@ -70,7 +70,7 @@ FROM reservation r
 WHERE p.reservation_id  = r.reservation_id AND p.amount IS DISTINCT FROM r.total; -- if the idempotency implemented in updating the price items, we don't want to update anything
 
 --RETURNING *;
--- Commented to not flod the PowerShell console
+-- Commented to not flood the PowerShell console
 
 -- STEP 4: Recalculate host commissions and payouts
 -- I'm going to use the view vw_reservation_pricing this uses the agregated and clasified totals from the JSON object
@@ -84,4 +84,4 @@ JOIN payment p ON p.reservation_id = v.reservation_id                      -- I 
 WHERE payout.payment_id = p.payment_id;
 
 -- RETURNING payout.*;
--- Commented to not flod the PowerShell console
+-- Commented to not flood the PowerShell console

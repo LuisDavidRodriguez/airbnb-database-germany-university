@@ -53,4 +53,4 @@ ORDER BY app_user_id;
 
 -- Comprobate the insertion
 -- SELECT * FROM host_bank_account ORDER BY host_bank_account_id;
--- Commented to not flod the PowerShell console
+-- Commented to not flood the PowerShell console

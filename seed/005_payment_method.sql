@@ -72,5 +72,5 @@ SELECT
 FROM generate_payment_method_from_users;
 
 -- Comprobate insertion.
--- Commented to not Flod the PowerShell when running this seeding
+-- Commented to not flood the PowerShell when running this seeding
 -- SELECT * FROM payment_method;

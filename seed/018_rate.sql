@@ -130,4 +130,4 @@ JOIN synthetic_rates s ON a.n = s.n;
 
 -- Verify the insertion
 -- SELECT * FROM rate ORDER BY accommodation_id;
--- Commented to not flod the PowerShell console
+-- Commented to not flood the PowerShell console

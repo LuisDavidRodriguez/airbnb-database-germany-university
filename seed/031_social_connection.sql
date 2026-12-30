@@ -136,4 +136,4 @@ UNION ALL
 SELECT * FROM
 resolved_facebook_n_connection_to_social_account_id;
 --RETURNING *;
--- Commented to not flod the PowerShell console
+-- Commented to not flood the PowerShell console

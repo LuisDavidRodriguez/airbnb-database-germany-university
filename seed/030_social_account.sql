@@ -87,4 +87,4 @@ FROM selected_users u
 JOIN syntehtic_social_accounts sa ON u.n = sa.n;
 
 -- RETURNING *;
--- Commented to not flod the PowerShell console
+-- Commented to not flood the PowerShell console

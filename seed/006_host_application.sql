@@ -7,4 +7,4 @@ LIMIT 20;
 
 -- Validate insertions.
 -- SELECT * FROM host_application;
--- Commented to not flod the PowerShell console
+-- Commented to not flood the PowerShell console

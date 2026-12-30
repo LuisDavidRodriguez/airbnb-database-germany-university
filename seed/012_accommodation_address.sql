@@ -81,15 +81,17 @@ SELECT
 FROM synthetic_accommodation_address s
 JOIN accommodation_data a ON a.name = s.accommodation_name
 JOIN available_addresses ad ON ad.number_ext = s.address_number;
-	
+
+-- Commented to not flod the PowerShell console
 -- Validate insertion and Joined Table hierarchy
-SELECT
-	a.address_id,
-	a.street,
-	a.country,
-	aa.accommodation_id,
-	aa.latitude,
-	aa.longitude,
-	aa.address_references
-FROM address a
-JOIN accommodation_address aa ON a.address_id = aa.address_id;
+-- SELECT
+-- 	a.address_id,
+-- 	a.street,
+-- 	a.country,
+-- 	aa.accommodation_id,
+-- 	aa.latitude,
+-- 	aa.longitude,
+-- 	aa.address_references
+-- FROM address a
+-- JOIN accommodation_address aa ON a.address_id = aa.address_id;
+

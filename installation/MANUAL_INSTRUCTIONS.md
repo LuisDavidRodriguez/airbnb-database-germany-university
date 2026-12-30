@@ -32,7 +32,7 @@ Verify that the command succeeds before proceeding to the nextone.
 
 #### Output Example
 ![alt text](image-1.png)
-  s
+
 ## 3- Seed the database:
 ```
 psql -U postgres -d airbnb_db -f installation/02_seed_database.sql

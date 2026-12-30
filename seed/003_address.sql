@@ -55,4 +55,4 @@ VALUES
     ('Example Ocean Lane', 'South Beach', '2020', NULL, 'Miami Beach', '33139', 'Florida', 'United States');
 
 -- RETURNING address_id, street, number_ext, city, country;
--- Commented to not flod the PowerShell console
+-- Commented to not flood the PowerShell console

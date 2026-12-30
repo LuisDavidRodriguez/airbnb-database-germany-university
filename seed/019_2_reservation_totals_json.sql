@@ -146,4 +146,4 @@ FROM final_reservation_pricing pricing
 WHERE res.reservation_id = pricing.reservation_id;
 
 -- RETURNING res.*;
--- Commented to not Flod the PowerShell when running this with the long JSONS
+-- Commented to not flood the PowerShell when running this with the long JSONS

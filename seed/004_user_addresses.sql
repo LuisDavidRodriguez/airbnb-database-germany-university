@@ -46,7 +46,7 @@ SELECT address_id, app_user_id, alias, notes
 FROM user_addresses_to_be_inserted;
 
 -- This query validates our Joined Table inheritence pattern.
--- Commented to not Flod the PowerShell when running this seeding
+-- Commented to not flood the PowerShell when running this seeding
 -- SELECT
 -- 	u.name,
 -- 	a.country,

@@ -124,7 +124,7 @@ SELECT
 FROM generated_ocurred_at_intervals;
 
 -- Validate insertion
--- Commented to not Flod the PowerShell when running this seeding with the photos bytes
+-- Commented to not flood the PowerShell when running this seeding with the photos bytes
 -- SELECT
 -- 	host_application_trail_id ,
 -- 	occurred_at,

@@ -82,7 +82,7 @@ FROM synthetic_accommodation_address s
 JOIN accommodation_data a ON a.name = s.accommodation_name
 JOIN available_addresses ad ON ad.number_ext = s.address_number;
 
--- Commented to not flod the PowerShell console
+-- Commented to not flood the PowerShell console
 -- Validate insertion and Joined Table hierarchy
 -- SELECT
 -- 	a.address_id,

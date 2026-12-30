@@ -38,7 +38,7 @@ SELECT
 FROM generated_twenty_documents;
 
 -- Validate insertion
--- Commented to not Flod the PowerShell when running this seeding with the document bytes
+-- Commented to not flood the PowerShell when running this seeding with the document bytes
 -- SELECT
 -- 	host_document_id,
 -- 	document_type,

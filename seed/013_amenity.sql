@@ -22,4 +22,4 @@ VALUES
     ('Smoke Detector');
 
 -- RETURNING amenity_id, name;
--- Commented to not flod the PowerShell console
+-- Commented to not flood the PowerShell console

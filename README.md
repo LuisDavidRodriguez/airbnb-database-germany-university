@@ -13,6 +13,8 @@ After successfully installing the database, you can connect to it using DBeaver,
 - Once connected to the database and the schema and seed data have been loaded, you can execute queries.
 Select the database and open **SQL Editor → New SQL Script**.
 <br>
+
+
 ![alt text](image-3.png)
 
 ## Example queries

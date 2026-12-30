@@ -134,7 +134,7 @@ ORDER BY fullname;
 > Social Connection is based on Directed Graph Theory
 ![alt text](image-10.png)
 ```SQL
--- Demostration! of social_account activity :D Just consume the view with the current app_user logged in
+-- Demonstration! of social_account activity :D Just consume the view with the current app_user logged in
 -- and should return the reviews made by those users connected through social_accounts with your user logged in
   SELECT *
   FROM vw_view_social_network_reviews

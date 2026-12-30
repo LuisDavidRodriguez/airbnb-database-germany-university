@@ -59,4 +59,5 @@ SELECT
 FROM accommodation a
 CROSS JOIN synthetic_photos p;    -- Create a Cartesian Product 5 photos per each accommodation_Id
 
-SELECT * FROM accommodation_photo;
+-- Commented to not Flod the PowerShell when running this seeding with the photos bytes
+-- SELECT * FROM accommodation_photo;

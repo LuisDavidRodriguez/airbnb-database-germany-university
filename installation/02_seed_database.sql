@@ -1,6 +1,12 @@
 \set ON_ERROR_STOP on
 \connect airbnb_db
 
+-- I want all seeding files to succeed or fail together
+-- However, remember that postgres do not reset the Automated Generated IDs
+-- If an error occurs, is better to drop the schemas and restart the Automated Generated IDs
+-- Otherwise the TEST would fail due to incorrect Ids matching
+BEGIN TRANSACTION; 
+
 \ir ../seed/001_1_users.sql
 \ir ../seed/001_2_users_profile_pictures.sql
 \ir ../seed/002_phones.sql
@@ -28,3 +34,5 @@
 \ir ../seed/024_phase2_feedback_update_commissions.sql
 \ir ../seed/030_social_account.sql
 \ir ../seed/031_social_connection.sql
+
+COMMIT;

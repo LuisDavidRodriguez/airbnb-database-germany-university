@@ -86,8 +86,6 @@ BEGIN
 END;
 $$;
 
-ROLLBACK;
-
 -- TEST 05
 -- correct insertion
 -- Validate the default timestamp for attempted_at.

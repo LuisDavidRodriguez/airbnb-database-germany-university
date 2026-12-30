@@ -60,6 +60,6 @@ $$;
 BEGIN TRANSACTION;
 	INSERT INTO host_document(host_application_id, document_type, document_content, expiration_date,	is_valid, mime_type)
 		VALUES 
-			('21' , 'Identity Document', 'ABC', '2032-12-19', TRUE, 'application/pdf')
+			('20' , 'Identity Document', 'ABC', '2032-12-19', TRUE, 'application/pdf')
 	RETURNING *;
 ROLLBACK;

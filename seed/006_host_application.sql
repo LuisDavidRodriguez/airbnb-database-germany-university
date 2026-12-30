@@ -6,4 +6,5 @@ WHERE app_user.role = 'Regular'
 LIMIT 20;
 
 -- Validate insertions.
-SELECT * FROM host_application;
+-- SELECT * FROM host_application;
+-- Commented to not flod the PowerShell console

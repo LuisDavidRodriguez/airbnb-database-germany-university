@@ -17,13 +17,3 @@ FROM (
       FROM app_user
       WHERE email LIKE 'test.user%@example.com'
 ) AS users;
-
--- To test after insertion!
-select 
-	u.email,
-	p.phone_number,
-	p.is_verified,
-	p.is_primary
-from phone p
-join app_user u on p.app_user_id  = u.app_user_id
-order by u.email;

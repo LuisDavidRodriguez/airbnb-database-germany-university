@@ -107,7 +107,7 @@ BEGIN
 	
 		INSERT INTO review(reservation_id,	author_user_id,	comments, review_type, stars_count)
 		VALUES 
-			(2,	1,	'Test comments', 'Host', 2.5); 	-- We know that reservation_id 2 alerady has a host review
+			(2,	12,	'Test comments', 'Host', 2.5); 	-- We know that reservation_id 2 alerady has a host review
 		
 		RAISE EXCEPTION 'TEST 06 FAILED';
 			
@@ -117,8 +117,6 @@ BEGIN
 	END;	
 END;
 $$;
-
-ROLLBACK;
 
 -- TEST 07
 -- correct insertion

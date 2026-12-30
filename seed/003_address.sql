@@ -52,12 +52,7 @@ VALUES
     ('Via del Bosco', 'Centro', '2017', NULL, 'Florence', '50122', 'Tuscany', 'Italy'),
     ('Via della Luna', 'Trastevere', '2018', NULL, 'Rome', '00153', 'Lazio', 'Italy'),
     ('Example Mountain Drive', 'Capitol Hill', '2019', NULL, 'Denver', '80203', 'Colorado', 'United States'),
-    ('Example Ocean Lane', 'South Beach', '2020', NULL, 'Miami Beach', '33139', 'Florida', 'United States')
+    ('Example Ocean Lane', 'South Beach', '2020', NULL, 'Miami Beach', '33139', 'Florida', 'United States');
 
-RETURNING address_id, street, number_ext, city, country;
-
--- Confirm insertion of addersses per country.
-SELECT country, COUNT(*) AS total_addresses
-FROM address
-GROUP BY country
-ORDER BY country;
+-- RETURNING address_id, street, number_ext, city, country;
+-- Commented to not flod the PowerShell console

@@ -39,13 +39,13 @@ BEGIN
 	
 		INSERT INTO accommodation_address (address_id, accommodation_id, latitude, longitude)
 		VALUES 
-			(100, 5, '19.5158', '-100.325');
+			(100, 500, '19.5158', '-100.325');
 		
 		RAISE EXCEPTION 'TEST 02 FAILED: record inserted';
 			
 		EXCEPTION
 			WHEN foreign_key_violation THEN 
-				RAISE NOTICE 'TEST 04 PASSED: % (%)', SQLERRM, SQLSTATE;
+				RAISE NOTICE 'TEST 02 PASSED: % (%)', SQLERRM, SQLSTATE;
 	END;
 	
 	-- TEST 03

@@ -13,7 +13,6 @@
 -- PAYOUT update payouts, using the new commission amount, original reservation 1100, commission 100 from guest + 30 from host = 130
 -- Payout to the host, 1100 (amount) - 30 (hostCommission) - 100 (guestCommission).
 
-BEGIN TRANSACTION;
 -- STEP 1: Update reservation commissions
   WITH create_json_commission_fee AS (
 	SELECT 
@@ -60,15 +59,18 @@ BEGIN TRANSACTION;
     detailed_price_items = u.detailed_price_items
   FROM recalculated_total t
   JOIN updated_detailed_price_item_json u ON t.reservation_id = u.reservation_id 
-  WHERE r.reservation_id  = t.reservation_id
-  RETURNING *;
+  WHERE r.reservation_id  = t.reservation_id;
+  --RETURNING *;
+  -- Commented to not flod the PowerShell console
 
 -- STEP 2: Reconcile payments amounts
 UPDATE payment p
 SET amount = r.total
 FROM reservation r
-WHERE p.reservation_id  = r.reservation_id AND p.amount IS DISTINCT FROM r.total -- if the idempotency implemented in updating the price items, we don't want to update anything
-RETURNING *;
+WHERE p.reservation_id  = r.reservation_id AND p.amount IS DISTINCT FROM r.total; -- if the idempotency implemented in updating the price items, we don't want to update anything
+
+--RETURNING *;
+-- Commented to not flod the PowerShell console
 
 -- STEP 4: Recalculate host commissions and payouts
 -- I'm going to use the view vw_reservation_pricing this uses the agregated and clasified totals from the JSON object
@@ -79,7 +81,7 @@ SET
 	commission_amount = (v.guest_commission + ROUND(v.subtotal * 0.03, 2))  -- The app commission is calculated from the guest_commission + hostCommission (3%)
 FROM vw_reservation_pricing v                                              -- This view have the reservation_id
 JOIN payment p ON p.reservation_id = v.reservation_id                      -- I need payment to relate the view with the payment_id and then update payout using the payment_id
-WHERE payout.payment_id = p.payment_id
-RETURNING payout.*;
+WHERE payout.payment_id = p.payment_id;
 
-COMMIT;
+-- RETURNING payout.*;
+-- Commented to not flod the PowerShell console

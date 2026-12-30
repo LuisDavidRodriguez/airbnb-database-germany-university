@@ -110,6 +110,6 @@ $$;
 BEGIN TRANSACTION;
 	INSERT INTO host_application_trail (host_application_id, occurred_at, application_event, authorization_event)
 		VALUES 
-			(21, CURRENT_TIMESTAMP, NULL, 'Revoked')
+			(20, CURRENT_TIMESTAMP, NULL, 'Revoked')
 	RETURNING *;
 ROLLBACK;

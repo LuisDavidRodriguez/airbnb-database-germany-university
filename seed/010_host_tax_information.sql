@@ -43,4 +43,5 @@ JOIN generated_tax_identification_number g ON u.n = g.n
 ORDER BY app_user_id;
 
 -- Validate insertion
-SELECT * FROM host_tax_information ORDER BY host_tax_information_id; 
+-- SELECT * FROM host_tax_information ORDER BY host_tax_information_id; 
+-- Commented to not flod the PowerShell console

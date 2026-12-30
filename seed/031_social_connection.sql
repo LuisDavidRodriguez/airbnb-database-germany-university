@@ -134,5 +134,6 @@ SELECT * FROM
 resolved_linkedin_n_connection_to_social_account_id
 UNION ALL
 SELECT * FROM
-resolved_facebook_n_connection_to_social_account_id
-RETURNING *;
+resolved_facebook_n_connection_to_social_account_id;
+--RETURNING *;
+-- Commented to not flod the PowerShell console

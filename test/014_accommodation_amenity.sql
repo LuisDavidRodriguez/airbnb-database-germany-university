@@ -48,10 +48,22 @@ BEGIN
 	-- Scenario: Validate the composite primary key, Uniqueness of the Composite Primary key, for accommodation 6 accommodation 13 already exists
 	-- Expected result: duplicate key value violates unique constraint "accommodation_amenity_pkey" (23505)
 	BEGIN
-	
+		-- After testing with a completly different seeded system I remember and see my error xD
+		-- Because the Amentity is seeded randomly this test fails whenever the data base is seeded in a new system
+		-- We cannot rely on IDs we need to select from the data the first item and attempt to add it again
+		WITH already_inserted_accommodation_amenity AS (
+			SELECT
+				accommodation_id,
+				amenity_id
+			FROM accommodation_amenity
+			LIMIT 1
+		)
+		-- Attempt to insert a duplicated amenity
 		INSERT INTO accommodation_amenity (accommodation_id, amenity_id)
-		VALUES 
-			(6, 13);
+		SELECT
+			accommodation_id,
+			amenity_id
+		FROM already_inserted_accommodation_amenity;	-- This CTE should contain an amenity already inserted
 		
 		-- This line shouldn't be reached by the postgree engine.
 		RAISE EXCEPTION 'TEST 03 FAILED';
@@ -69,9 +81,29 @@ $$;
 -- Expected result: A valid, previously unregistered combination must be successfully inserted.
 BEGIN TRANSACTION;
 
-	INSERT INTO accommodation_amenity (accommodation_id, amenity_id)
-		VALUES 
-			(6, 2) --Accommodation 6 doesn't have amenity 2
+		-- After testing with a completly different seeded system I remember and see my error xD
+		-- Because the Amentity is seeded randomly this test fails whenever the data base is seeded in a new system
+		-- We cannot rely on IDs we need to select the amenity which is not added to accommodation 6 already
+		WITH available_amenity_for_accommodation_6 AS (
+			SELECT
+				6 AS accommodation_id,
+				amenity_id
+			FROM amenity a
+			WHERE NOT EXISTS (
+				SELECT
+					amenity_id
+				FROM accommodation_amenity aa
+				WHERE aa.accommodation_id = 6
+				AND a.amenity_id = aa.amenity_id 
+			)
+			LIMIT 1
+		)
+
+	INSERT INTO accommodation_amenity (accommodation_id, amenity_id) 
+	SELECT
+		accommodation_id,
+		amenity_id
+	FROM available_amenity_for_accommodation_6		-- This CTE should contain 1 amenity not already added, therefore should succeed
 	RETURNING *;
 
 ROLLBACK;

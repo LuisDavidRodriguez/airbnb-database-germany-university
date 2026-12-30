@@ -52,4 +52,5 @@ JOIN generated_aliases g ON g.n = a.n
 ORDER BY app_user_id;
 
 -- Comprobate the insertion
-SELECT * FROM host_bank_account ORDER BY host_bank_account_id;
+-- SELECT * FROM host_bank_account ORDER BY host_bank_account_id;
+-- Commented to not flod the PowerShell console

@@ -19,5 +19,7 @@ VALUES
     ('Fireplace'),
     ('Gym'),
     ('Workspace'),
-    ('Smoke Detector')
-RETURNING amenity_id, name;
+    ('Smoke Detector');
+
+-- RETURNING amenity_id, name;
+-- Commented to not flod the PowerShell console

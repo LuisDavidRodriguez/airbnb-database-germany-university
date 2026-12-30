@@ -6,7 +6,7 @@ INSERT INTO app_user (
   password_hash
 )
 VALUES
-    ('Luis', 'Morales', '1994-11-16', 'test.user01@example.com', 'placeholder-hash'),
+    ('Luis', 'SMorales', '1994-11-16', 'test.user01@example.com', 'placeholder-hash'),
     ('Anna', 'Schmidt', '1995-03-21', 'test.user02@example.com', 'placeholder-hash'),
     ('Pierre', 'Martin', '1992-07-12', 'test.user03@example.com', 'placeholder-hash'),
     ('Sofia', 'Hernandez', '1998-05-09', 'test.user04@example.com', 'placeholder-hash'),
@@ -25,6 +25,7 @@ VALUES
     ('Noah', 'Fischer', '1994-06-17', 'test.user17@example.com', 'placeholder-hash'),
     ('Elena', 'Petrova', '1992-02-28', 'test.user18@example.com', 'placeholder-hash'),
     ('Daniel', 'Lopez', '1997-08-10', 'test.user19@example.com', 'placeholder-hash'),
-    ('Mia', 'Anderson', '2001-05-25', 'test.user20@example.com', 'placeholder-hash')
+    ('Mia', 'Anderson', '2001-05-25', 'test.user20@example.com', 'placeholder-hash');
 
-RETURNING app_user_id, name, last_name, email; -- Returns the immediately generated ID, and email, to validate insertion.
+-- RETURNING app_user_id, name, last_name, email; -- Returns the immediately generated ID, and email, to validate insertion.
+-- Commented to not flod the PowerShell console

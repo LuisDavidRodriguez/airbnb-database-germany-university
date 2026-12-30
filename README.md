@@ -1,3 +1,10 @@
 # Airbnb Database - IU Portfolio
-- Entity relationship model
-<img width="2968" height="1925" alt="image" src="https://github.com/user-attachments/assets/516686d1-de8d-4635-8d93-0658d51f566b" />
+
+## ERM:
+![alt text](image-1.png)
+
+## Installation and replication
+Clone the repo and Refer to: `installation\MANUAL_INSTRUCTIONS.md`
+to run the migrations manually.
+![alt text](image-2.png)
+

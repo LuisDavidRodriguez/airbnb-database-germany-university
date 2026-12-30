@@ -127,8 +127,6 @@ BEGIN
 END;
 $$;
 
-ROLLBACK;
-
 -- TEST 07
 -- correct insertion
 -- Validate the default timestamp for requested_at.
@@ -137,7 +135,7 @@ ROLLBACK;
 BEGIN TRANSACTION;
 	INSERT INTO refund (payment_id,	amount,	processed_at,	status)
 		VALUES 
-			(1,	150, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Processed') -- Requested at omitted
+			(1,	50, CURRENT_TIMESTAMP + INTERVAL '45 minutes',	'Processed') -- Requested at omitted
 	RETURNING *;
 ROLLBACK;
 

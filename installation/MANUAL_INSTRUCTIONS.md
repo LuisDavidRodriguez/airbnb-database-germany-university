@@ -8,7 +8,7 @@
 - Run ```psql --version``` and verify it runs
 
   > If you encounter this error "The term 'psql' is not recognized as the name..."
-![alt text](image-5.png)
+![alt text](../docs/images/installation/image-5.png)
  Then we need to provide the path of your Postgres instalation folder and run this command: ``` env:Path += ";C:\Program Files\PostgreSQL\17\bin" ```, verify the ```psql --version``` runs successfuly
 
 - The `-f` arguments uses relative paths, therefore navigate first to the repository root (use the path where the repository was cloned to). Example: ```cd "C:\Users\<your user name>\airbnb-database-germany-university" ```
@@ -31,7 +31,7 @@ psql -U postgres -d airbnb_db -f installation/01_create_schema.sql
 Verify that the command succeeds before proceeding to the nextone.
 
 #### Output Example
-![alt text](image-1.png)
+![alt text](../docs/images/installation/image-1.png)
 
 ## 3- Seed the database:
 ```
@@ -40,7 +40,7 @@ psql -U postgres -d airbnb_db -f installation/02_seed_database.sql
 Verify that the command succeeds before proceeding to the nextone.
 
 #### Output Example
-![alt text](image-2.png)
+![alt text](../docs/images/installation/image-2.png)
 
 #### Important
 The tests files uses the Records Ids. I learned this the bad way, in my developing environment, I ran sometimes wrong Insertions SQL statements which I had to ROLLBACK.
@@ -73,5 +73,5 @@ psql -U postgres -d airbnb_db -f installation/03_run_tests.sql
 To verify that all the test passed, the PowerShell output should reach the last test 031_social_connection.sql, because if any exception is Raised and not caught the line `\set ON_ERROR_STOP on` in `03_run_test.sql` file should stop further execution.
 
 #### Output Example
-![alt text](image-3.png)
-![alt text](image-4.png)
+![alt text](../docs/images/installation/image-3.png)
+![alt text](../docs/images/installation/image-4.png)

@@ -85,4 +85,5 @@ JOIN synthetic_accommodations a ON u.n = a.host_n
 ORDER BY u.app_user_id;
 
 -- VALIDATE ACCOMMODATION INSERTION
-SELECT * FROM accommodation ORDER BY app_user_id;
+-- SELECT * FROM accommodation ORDER BY app_user_id;
+-- Commented to not flod the PowerShell console

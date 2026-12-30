@@ -25,6 +25,7 @@ VALUES
     ('Noah', 'Fischer', '1994-06-17', 'test.user17@example.com', 'placeholder-hash'),
     ('Elena', 'Petrova', '1992-02-28', 'test.user18@example.com', 'placeholder-hash'),
     ('Daniel', 'Lopez', '1997-08-10', 'test.user19@example.com', 'placeholder-hash'),
-    ('Mia', 'Anderson', '2001-05-25', 'test.user20@example.com', 'placeholder-hash')
+    ('Mia', 'Anderson', '2001-05-25', 'test.user20@example.com', 'placeholder-hash');
 
-RETURNING app_user_id, name, last_name, email; -- Returns the immediately generated ID, and email, to validate insertion.
+-- RETURNING app_user_id, name, last_name, email; -- Returns the immediately generated ID, and email, to validate insertion.
+-- Commented to not flod the PowerShell console

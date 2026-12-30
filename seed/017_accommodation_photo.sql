@@ -43,7 +43,7 @@ WITH synthetic_photos (
             'image/jpeg'
         )
 )
-INSERT INTO accommodation_photo(s
+INSERT INTO accommodation_photo(
 	accommodation_id,
 	photo_content,
 	name,

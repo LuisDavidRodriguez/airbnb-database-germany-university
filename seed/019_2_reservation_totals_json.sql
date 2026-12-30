@@ -143,5 +143,7 @@ SET
 	total = pricing.total,
 	detailed_price_items = pricing.detailed_price_items
 FROM final_reservation_pricing pricing
-WHERE res.reservation_id = pricing.reservation_id
-RETURNING res.*;
+WHERE res.reservation_id = pricing.reservation_id;
+
+-- RETURNING res.*;
+-- Commented to not Flod the PowerShell when running this with the long JSONS

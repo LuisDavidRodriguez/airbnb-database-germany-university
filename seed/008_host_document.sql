@@ -38,13 +38,14 @@ SELECT
 FROM generated_twenty_documents;
 
 -- Validate insertion
-SELECT
-	host_document_id,
-	document_type,
-	document_content,
-	expiration_date,
-	host_application_id,
-	is_valid,
-	mime_type,
-	OCTET_LENGTH(document_content) AS pdf_size_bytes
-FROM host_document;
+-- Commented to not Flod the PowerShell when running this seeding with the document bytes
+-- SELECT
+-- 	host_document_id,
+-- 	document_type,
+-- 	document_content,
+-- 	expiration_date,
+-- 	host_application_id,
+-- 	is_valid,
+-- 	mime_type,
+-- 	OCTET_LENGTH(document_content) AS pdf_size_bytes
+-- FROM host_document;

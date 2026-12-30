@@ -44,4 +44,4 @@ SELECT
 	amenity_id
 FROM cartesian_expansion_random_number_of_amenities;
 
-SELECT * FROM accommodation_amenity;
+--SELECT * FROM accommodation_amenity;

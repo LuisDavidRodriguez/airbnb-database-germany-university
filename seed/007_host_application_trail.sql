@@ -124,11 +124,12 @@ SELECT
 FROM generated_ocurred_at_intervals;
 
 -- Validate insertion
-SELECT
-	host_application_trail_id ,
-	occurred_at,
-	host_application_id,
-	application_event,
-	authorization_event
-FROM host_application_trail
-ORDER BY host_application_trail_id;
+-- Commented to not Flod the PowerShell when running this seeding with the photos bytes
+-- SELECT
+-- 	host_application_trail_id ,
+-- 	occurred_at,
+-- 	host_application_id,
+-- 	application_event,
+-- 	authorization_event
+-- FROM host_application_trail
+-- ORDER BY host_application_trail_id;

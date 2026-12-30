@@ -1,6 +1,8 @@
 \set ON_ERROR_STOP on
 \connect airbnb_db
 
+BEGIN TRANSACTION;
+
 \ir ../seed/001_1_users.sql
 \ir ../seed/001_2_users_profile_pictures.sql
 \ir ../seed/002_phones.sql
@@ -28,3 +30,5 @@
 \ir ../seed/024_phase2_feedback_update_commissions.sql
 \ir ../seed/030_social_account.sql
 \ir ../seed/031_social_connection.sql
+
+COMMIT;

@@ -72,4 +72,4 @@ SELECT
 FROM generate_payment_method_from_users;
 
 -- Comprobate insertion.
-SELECT * FROM payment_method;
+ SELECT * FROM payment_method;

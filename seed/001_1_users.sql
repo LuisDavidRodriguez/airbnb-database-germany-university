@@ -6,7 +6,7 @@ INSERT INTO app_user (
   password_hash
 )
 VALUES
-    ('Luis', 'Morales', '1994-11-16', 'test.user01@example.com', 'placeholder-hash'),
+    ('Luis', 'SMorales', '1994-11-16', 'test.user01@example.com', 'placeholder-hash'),
     ('Anna', 'Schmidt', '1995-03-21', 'test.user02@example.com', 'placeholder-hash'),
     ('Pierre', 'Martin', '1992-07-12', 'test.user03@example.com', 'placeholder-hash'),
     ('Sofia', 'Hernandez', '1998-05-09', 'test.user04@example.com', 'placeholder-hash'),

@@ -72,4 +72,4 @@ UPDATE app_user u
 SET profile_picture = decoded_picture
 FROM joned_users_with_photos p
 WHERE u.app_user_id = p.app_user_id
-RETURNING u.*
+-- RETURNING u.* --Do not return the bytes will flod the console if we run the command through PowerShell

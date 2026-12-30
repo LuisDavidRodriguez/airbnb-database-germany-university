@@ -13,7 +13,6 @@
 -- PAYOUT update payouts, using the new commission amount, original reservation 1100, commission 100 from guest + 30 from host = 130
 -- Payout to the host, 1100 (amount) - 30 (hostCommission) - 100 (guestCommission).
 
-BEGIN TRANSACTION;
 -- STEP 1: Update reservation commissions
   WITH create_json_commission_fee AS (
 	SELECT 
@@ -81,5 +80,3 @@ FROM vw_reservation_pricing v                                              -- Th
 JOIN payment p ON p.reservation_id = v.reservation_id                      -- I need payment to relate the view with the payment_id and then update payout using the payment_id
 WHERE payout.payment_id = p.payment_id
 RETURNING payout.*;
-
-COMMIT;

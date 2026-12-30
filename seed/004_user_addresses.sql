@@ -46,15 +46,16 @@ SELECT address_id, app_user_id, alias, notes
 FROM user_addresses_to_be_inserted;
 
 -- This query validates our Joined Table inheritence pattern.
-SELECT
-	u.name,
-	a.country,
-	a.number_ext,
-	a.street,
-	user_address.alias,
-	user_address.address_notes,
-	user_address.address_id,
-	user_address.app_user_id
-FROM user_address
-JOIN app_user u ON u.app_user_id = user_address.app_user_id
-JOIN address a ON a.address_id  = user_address.address_id;
+-- Commented to not Flod the PowerShell when running this seeding
+-- SELECT
+-- 	u.name,
+-- 	a.country,
+-- 	a.number_ext,
+-- 	a.street,
+-- 	user_address.alias,
+-- 	user_address.address_notes,
+-- 	user_address.address_id,
+-- 	user_address.app_user_id
+-- FROM user_address
+-- JOIN app_user u ON u.app_user_id = user_address.app_user_id
+-- JOIN address a ON a.address_id  = user_address.address_id;

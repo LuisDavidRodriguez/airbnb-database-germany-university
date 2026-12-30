@@ -67,7 +67,7 @@ Of course this only matters if you want to see the tests running smoothly , if n
 ```
 psql -U postgres -d airbnb_db -f installation/03_run_tests.sql
 ```
-> To verify that all the test passed, the PowerShell output should reach the last test 031_social_connection.sql, because if any exception is Rraised and not caught the ```\set ON_ERROR_STOP on` in the `03_run_test.sql``` file should stop further execution.
+To verify that all the test passed, the PowerShell output should reach the last test 031_social_connection.sql, because if any exception is Raised and not caught the line `\set ON_ERROR_STOP on` in `03_run_test.sql` file should stop further execution.
 
 #### Output Example
 ![alt text](image-3.png)

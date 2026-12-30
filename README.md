@@ -8,14 +8,14 @@
 After successfully installing the database, you can connect to it using DBeaver, a graphical database management tool.
 
 - Configure the connection using the host, port, database name, username, and password for your PostgreSQL installation.
-![alt text](image-5.png)
+![alt text](docs/images/user-manual/image-5.png)
 
 - Once connected to the database and the schema and seed data have been loaded, you can execute queries.
 Select the database and open **SQL Editor → New SQL Script**.
 <br>
 
 
-![alt text](image-3.png)
+![alt text](docs/images/user-manual/image-3.png)
 
 ## Example queries
 ```SQL
@@ -35,7 +35,7 @@ JOIN address a ON ua.address_id = a.address_id
 JOIN app_user u ON ua.app_user_id = u.app_user_id
 JOIN phone ON u.app_user_id = phone.app_user_id;
 ```
-![alt text](image.png)
+![alt text](docs/images/user-manual/image.png)
 
 <br>
 
@@ -57,7 +57,7 @@ FROM accommodation_address a
 JOIN address b ON a.address_id = b.address_id
 JOIN accommodation acc ON a.accommodation_id = acc.accommodation_id;
 ```
-![alt text](image-6.png)
+![alt text](docs/images/user-manual/image-6.png)
 
 <br>
 
@@ -70,7 +70,7 @@ SELECT * FROM calculate_expected_host_income(p_accommodation_id => 6, p_start_da
 -- Explore the accommodation's different rates and adjust the date arguments to obtain different results.
 -- SELECT * FROM rate WHERE accommodation_id = 6
 ```
-![alt text](image-9.png)
+![alt text](docs/images/user-manual/image-9.png)
 Example of the `detailed_price_item` JSON array produced by the calculator:
 
 ```json
@@ -111,7 +111,7 @@ JOIN app_user guest ON res.guest_id = guest.app_user_id
 JOIN accommodation acc ON res.accommodation_id = acc.accommodation_id
 JOIN app_user host ON acc.app_user_id = host.app_user_id;
 ```
-![alt text](image-7.png)
+![alt text](docs/images/user-manual/image-7.png)
 
 <br>
 
@@ -132,9 +132,9 @@ JOIN social_account connected_account ON c.connected_account_id = connected_acco
 JOIN app_user connected_user ON connected_account.app_user_id = connected_user.app_user_id
 ORDER BY fullname;
 ```
-![alt text](image-8.png)
+![alt text](docs/images/user-manual/image-8.png)
 > Social Connection is based on Directed Graph Theory
-![alt text](image-10.png)
+![alt text](docs/images/user-manual/image-10.png)
 This view retrieves reviews written by the direct social connections of a specified application user, eliminating duplicate connections across social media providers.
 
 ```SQL
@@ -143,11 +143,11 @@ This view retrieves reviews written by the direct social connections of a specif
   FROM vw_view_social_network_reviews
   WHERE initiating_connection_user_id = 8;
 ```
-![alt text](image-11.png)
+![alt text](docs/images/user-manual/image-11.png)
 
 
 ### Further exploration
 Use the Entity Relationship Model (ERM) below to explore the relationships between entities. The repository also includes the schema, seed data, and test scripts for further exploration.
 ### ERM:
-![alt text](image-1.png)
+![alt text](docs/images/user-manual/image-1.png)
 

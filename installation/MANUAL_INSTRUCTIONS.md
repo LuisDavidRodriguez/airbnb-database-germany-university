@@ -24,6 +24,9 @@ psql -U postgres -d postgres -f installation/00_create_database.sql
 - With a PostgreSQL role having the CREATEDB privilege or superuser privileges.
 
 Verify that the command succeeds before proceeding to the nextone.
+#### Output Example
+![alt text](../docs/images/installation/image-6.png)
+![alt text](../docs/images/installation/image-7.png)
 ## 2- Create all schemas:
 ```
 psql -U postgres -d airbnb_db -f installation/01_create_schema.sql
@@ -32,6 +35,7 @@ Verify that the command succeeds before proceeding to the nextone.
 
 #### Output Example
 ![alt text](../docs/images/installation/image-1.png)
+![alt text](../docs/images/installation/image-8.png)
 
 ## 3- Seed the database:
 ```

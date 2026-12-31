@@ -9,7 +9,7 @@
 
   > If you encounter this error "The term 'psql' is not recognized as the name..."
 ![alt text](../docs/images/installation/image-5.png)
- Then we need to provide the path of your Postgres instalation folder and run this command: ``` env:Path += ";C:\Program Files\PostgreSQL\17\bin" ```, verify the ```psql --version``` runs successfuly
+ Then we need to provide the path of your Postgres instalation folder and run this command: ``` $env:Path += ";C:\Program Files\PostgreSQL\17\bin" ```, verify the ```psql --version``` runs successfuly
 
 - The `-f` arguments uses relative paths, therefore navigate first to the repository root (use the path where the repository was cloned to). Example: ```cd "C:\Users\<your user name>\airbnb-database-germany-university" ```
 

@@ -7,7 +7,7 @@
 ## Connecting to the database
 After successfully installing the database, you can connect to it using DBeaver, a graphical database management tool.
 
-- Configure the connection using the host, port, database name, username, and password for your PostgreSQL installation.
+- (If you haven't yet) Configure the connection using the host, port, database name, username, and password for your PostgreSQL installation.
 ![alt text](docs/images/user-manual/image-5.png)
 
 - Once connected to the database and the schema and seed data have been loaded, you can execute queries.
